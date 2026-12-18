@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <script>(function(){var m=new Date().getMonth();var s=(m===11||m<=1)?'winter':(m<=4)?'spring':(m<=7)?'summer':'autumn';document.documentElement.setAttribute('data-season',s);})();</script>
+  <meta charset="utf-8" />
+  <title>Рецепттер — Вкусно</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css?v=39" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e85d2c" />
+  <script>(function(){var c={winter:'#376383',spring:'#3c7451',summer:'#1a6c6c',autumn:'#904f2a'};var s=document.documentElement.getAttribute('data-season');var m=document.querySelector('meta[name="theme-color"]');if(m&&c[s])m.setAttribute('content',c[s]);})();</script>
+  <link rel="apple-touch-icon" href="assets/icons/app-icon.svg" />
+</head>
+<body>
+  <div class="app">
+    <header class="topnav" id="topnav">
+      <a href="recipes.html" class="topnav-logo">🍲 Вкусно</a>
+      <nav class="topnav-links" id="topnav-links"></nav>
+      <a href="search.html" class="topnav-search" aria-label="Іздеу">🔍</a>
+      <a href="profile.html" class="topnav-avatar" aria-label="Профиль"></a>
+    </header>
+    <header class="header home-greeting">
+      <div class="home-greeting-row">
+        <a href="profile.html" class="home-greeting-avatar" id="home-avatar" aria-label="Профиль"></a>
+        <div class="home-greeting-text">
+          <p class="home-greeting-hi" id="home-greeting-hi">Сәлем!</p>
+          <p class="home-greeting-title" data-i18n="home.greetingTitle">Бүгін не пісіреміз?</p>
+        </div>
+      </div>
+      <a href="search.html" class="home-search-shortcut" aria-label="Іздеу">
+        <span>🔍</span>
+        <span data-i18n="home.searchPlaceholder">Рецепт іздеу...</span>
+      </a>
+      <div class="home-category-row" id="home-category-row"></div>
+    </header>
+
+    <main class="content">
+      <section class="season-hero" id="season-hero">
+        <span class="season-hero-emoji" id="season-hero-emoji">❄️</span>
+        <h2 class="season-hero-title" id="season-hero-title"></h2>
+        <p class="season-hero-subtitle" id="season-hero-subtitle"></p>
+      </section>
+
+      <div class="page-header-row">
+        <h1 id="page-title" data-i18n="heading.recipes">Рецепттер</h1>
+        <a href="add-recipe.html" class="btn btn-primary btn-inline" data-i18n="btn.addRecipe">+ Рецепт қосу</a>
+      </div>
+      <p class="subtitle" id="page-subtitle" data-i18n="subtitle.mineOnly" hidden>Жаңа рецепт admin тексергеннен кейін осы тізімде көрінеді.</p>
+
+      <a href="top-recipes.html" class="top-recipes-banner">
+        <span class="top-recipes-banner-icon">🏆</span>
+        <span class="top-recipes-banner-text">
+          <span class="top-recipes-banner-title" data-i18n="topRecipes.bannerTitle">Топ рецепттер</span>
+          <span class="top-recipes-banner-subtitle" data-i18n="topRecipes.bannerSubtitle">Ең жоғары бағаланған тағамдар</span>
+        </span>
+        <span class="top-recipes-banner-arrow">›</span>
+      </a>
+
+      <div id="recipes-list"></div>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <script src="js/auth.js?v=6"></script>
+  <script src="js/data.js?v=20"></script>
+  <script src="js/stars.js?v=2"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/push.js"></script>
+  <script src="js/i18n.js?v=22"></script>
+  <script src="js/nav.js?v=7"></script>
+  <script src="js/ui-states.js?v=2"></script>
+  <script src="js/recipes-list.js?v=9"></script>
+</body>
+</html>

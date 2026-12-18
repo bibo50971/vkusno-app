@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <script>(function(){var m=new Date().getMonth();var s=(m===11||m<=1)?'winter':(m<=4)?'spring':(m<=7)?'summer':'autumn';document.documentElement.setAttribute('data-season',s);})();</script>
+  <meta charset="utf-8" />
+  <title>UI Kit — Вкусно</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css?v=39" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e85d2c" />
+  <script>(function(){var c={winter:'#376383',spring:'#3c7451',summer:'#1a6c6c',autumn:'#904f2a'};var s=document.documentElement.getAttribute('data-season');var m=document.querySelector('meta[name="theme-color"]');if(m&&c[s])m.setAttribute('content',c[s]);})();</script>
+  <link rel="apple-touch-icon" href="assets/icons/app-icon.svg" />
+  <style>
+    .sg-section {
+      margin-bottom: 28px;
+    }
+    .sg-section h2 {
+      font-size: 17px;
+      margin: 0 0 4px;
+    }
+    .sg-section .subtitle {
+      margin-bottom: 12px;
+    }
+    .sg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sg-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sg-swatch {
+      width: 86px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sg-swatch-color {
+      height: 56px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .sg-type-sample {
+      margin: 4px 0;
+    }
+    .sg-grid-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .sg-grid-demo .card {
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sg-btn-group > * {
+      width: auto;
+      display: inline-flex;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topnav" id="topnav">
+      <a href="recipes.html" class="topnav-logo">🍲 Вкусно</a>
+      <nav class="topnav-links" id="topnav-links"></nav>
+      <a href="search.html" class="topnav-search" aria-label="Іздеу">🔍</a>
+      <a href="profile.html" class="topnav-avatar" aria-label="Профиль"></a>
+    </header>
+    <header class="header">
+      <div class="logo-badge"><img src="assets/icons/logo.svg" alt="" /></div>
+      <span class="brand">UI Kit</span>
+    </header>
+
+    <main class="content">
+      <h1>UI Kit — «Вкусно» дизайн жүйесі</h1>
+      <p class="subtitle">
+        Бұл бет — ойдан жасалған демо емес, сайттың нақты <code>css/styles.css</code> файлындағы
+        дизайн-токендер мен компоненттердің тірі каталогы. Әр элемент осындағы дәл сол класспен көрсетілген.
+      </p>
+
+      <!-- COLORS -->
+      <section class="sg-section">
+        <h2>1. Түс токендері (CSS variables)</h2>
+        <p class="subtitle">:root айнымалылары — бүкіл сайт осыларды қолданады.</p>
+        <div class="sg-swatches">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--bg)"></div>--bg</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--surface)"></div>--surface</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--text)"></div>--text</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--muted)"></div>--muted</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--primary)"></div>--primary</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--primary-dark)"></div>--primary-dark</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--danger-border)"></div>--danger-border</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--danger-text)"></div>--danger-text</div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--avatar-bg)"></div>--avatar-bg</div>
+        </div>
+      </section>
+
+      <!-- TYPOGRAPHY -->
+      <section class="sg-section">
+        <h2>2. Типографика</h2>
+        <h1 class="sg-type-sample">H1 — Рецепт атауы</h1>
+        <h3 class="sg-type-sample">H3 — Бөлім тақырыбы</h3>
+        <p class="sg-type-sample">Қалыпты мәтін (body) — рецепт сипаттамасы осылай көрінеді.</p>
+        <p class="subtitle sg-type-sample">.subtitle — қосымша түсініктеме мәтіні</p>
+        <p class="empty-note sg-type-sample">.empty-note — бос күй мәтіні</p>
+      </section>
+
+      <!-- BUTTONS -->
+      <section class="sg-section">
+        <h2>3. Батырма варианттары (Variants)</h2>
+        <div class="sg-row sg-btn-group">
+          <button class="btn btn-primary" type="button">btn-primary</button>
+          <button class="btn btn-outline" type="button">btn-outline</button>
+          <button class="btn btn-danger-outline" type="button">btn-danger-outline</button>
+          <button class="btn btn-danger-solid" type="button">btn-danger-solid</button>
+          <button class="btn btn-primary" type="button" disabled>disabled</button>
+        </div>
+        <p class="subtitle">Кішкентай нұсқа (.btn-sm) — карточка ішінде қолданылады:</p>
+        <div class="sg-row">
+          <button class="btn-sm" type="button">♡</button>
+          <button class="btn-sm danger" type="button">Жою</button>
+          <button class="btn-sm primary" type="button">Бекіту</button>
+        </div>
+      </section>
+
+      <!-- TAGS / BADGES -->
+      <section class="sg-section">
+        <h2>4. Белгілер (Tags / Badges)</h2>
+        <div class="sg-row">
+          <span class="pending-tag">ТЕКСЕРУДЕ</span>
+          <span class="blocked-tag">БҰҒАТТАЛҒАН</span>
+          <span class="role-pill">ADMIN</span>
+          <span class="badge-count">3</span>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <section class="sg-section">
+        <h2>5. Табс / санат сүзгісі</h2>
+        <div class="tabs-row">
+          <button type="button" class="tab-btn active">Барлығы</button>
+          <button type="button" class="tab-btn">Таңғы ас</button>
+          <button type="button" class="tab-btn">Түскі ас</button>
+        </div>
+      </section>
+
+      <!-- FORM ELEMENTS -->
+      <section class="sg-section">
+        <h2>6. Форма элементтері</h2>
+        <div class="field">
+          <label for="sg-input">Мәтін өрісі (label бар)</label>
+          <input type="text" id="sg-input" placeholder="Мысалы, email" />
+        </div>
+        <div class="field">
+          <label for="sg-select">Select</label>
+          <select id="sg-select">
+            <option>Таңғы ас</option>
+            <option>Түскі ас</option>
+          </select>
+        </div>
+        <p class="error-text">⚠ .error-text — қате мысалы (автоматты ⚠ белгісімен)</p>
+        <p class="success-text">.success-text — сәтті әрекет мысалы</p>
+      </section>
+
+      <!-- STARS -->
+      <section class="sg-section">
+        <h2>7. Жұлдызша бағалау (Stars)</h2>
+        <div class="rating-row" id="sg-stars-readonly"></div>
+        <p class="subtitle">Интерактивті нұсқа (басып көріңіз):</p>
+        <div class="rating-row" id="sg-stars-live"></div>
+      </section>
+
+      <!-- CARDS + GRID -->
+      <section class="sg-section">
+        <h2>8. Карточкалар және Grid (Auto Layout / Grid)</h2>
+        <div class="sg-grid-demo">
+          <div class="card">.card — карточка 1</div>
+          <div class="card">.card — карточка 2</div>
+        </div>
+      </section>
+
+      <!-- TOASTS -->
+      <section class="sg-section">
+        <h2>9. UI күйлері — Toast (Success / Error / Warning)</h2>
+        <div class="sg-row sg-btn-group">
+          <button class="btn btn-primary" id="sg-toast-success" type="button">Success көрсету</button>
+          <button class="btn btn-outline" id="sg-toast-error" type="button">Error көрсету</button>
+          <button class="btn btn-outline" id="sg-toast-warning" type="button">Warning көрсету</button>
+        </div>
+      </section>
+
+      <!-- MODAL -->
+      <section class="sg-section">
+        <h2>10. Confirmation Modal</h2>
+        <div class="sg-row sg-btn-group">
+          <button class="btn btn-danger-outline" id="sg-modal-demo" type="button">Растау терезесін ашу</button>
+        </div>
+      </section>
+
+      <!-- RESPONSIVE NOTE -->
+      <section class="sg-section">
+        <h2>11. Responsive Design</h2>
+        <p class="subtitle">
+          Бұл бет те сайттың жалпы responsive жүйесін қолданады: 768px-тен — topnav көрінеді,
+          1024px-тен — колонкалар саны артады. Терезе өлшемін өзгертіп көріңіз.
+        </p>
+      </section>
+
+      <a href="admin.html" class="btn btn-outline">← Әкімшілік панеліне оралу</a>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <script src="js/auth.js?v=6"></script>
+  <script src="js/data.js?v=20"></script>
+  <script src="js/stars.js?v=2"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/push.js"></script>
+  <script src="js/i18n.js?v=22"></script>
+  <script src="js/nav.js?v=7"></script>
+  <script src="js/ui-states.js?v=2"></script>
+  <script src="js/style-guide.js"></script>
+</body>
+</html>

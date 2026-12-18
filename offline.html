@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <script>(function(){var m=new Date().getMonth();var s=(m===11||m<=1)?'winter':(m<=4)?'spring':(m<=7)?'summer':'autumn';document.documentElement.setAttribute('data-season',s);})();</script>
+  <meta charset="utf-8" />
+  <title>Байланыс жоқ — Вкусно</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css?v=39" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e85d2c" />
+  <script>(function(){var c={winter:'#376383',spring:'#3c7451',summer:'#1a6c6c',autumn:'#904f2a'};var s=document.documentElement.getAttribute('data-season');var m=document.querySelector('meta[name="theme-color"]');if(m&&c[s])m.setAttribute('content',c[s]);})();</script>
+  <link rel="apple-touch-icon" href="assets/icons/app-icon.svg" />
+  <style>
+    .offline-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+    }
+    .offline-icon {
+      font-size: 56px;
+      margin-bottom: 8px;
+    }
+    .offline-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    .offline-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger-text);
+      margin-right: 6px;
+      animation: offline-pulse 1.2s infinite ease-in-out;
+    }
+    @keyframes offline-pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-screen">
+    <div class="offline-icon">📡</div>
+    <h1 data-i18n="heading.offline">Интернет байланысы жоқ</h1>
+    <p class="subtitle" data-i18n="offline.subtitle">«Вкусно» қазір қолжетімсіз. Желіге қосылымды тексеріңіз.</p>
+    <p class="offline-status"><span class="offline-dot"></span><span id="status-text" data-i18n="offline.waiting">Байланыс күтілуде…</span></p>
+    <button type="button" class="btn btn-outline" id="retry-btn" data-i18n="offline.retry" style="margin-top: 14px">Қайта тексеру</button>
+  </div>
+
+  <script src="js/pwa.js"></script>
+
+  <script src="js/push.js"></script>
+
+  <script src="js/i18n.js?v=22"></script>
+  <script>
+    (function () {
+      var RETURN_KEY = 'vkusno_return_to';
+
+      function getReturnUrl() {
+        var saved = null;
+        try {
+          saved = sessionStorage.getItem(RETURN_KEY);
+        } catch (e) {}
+        return saved || 'recipes.html';
+      }
+
+      function goBackOnline() {
+        window.location.href = getReturnUrl();
+      }
+
+      function checkConnection() {
+        if (navigator.onLine) {
+          document.getElementById('status-text').textContent = VkusnoI18n.t('offline.reconnecting');
+          setTimeout(goBackOnline, 600);
+        }
+      }
+
+      window.addEventListener('online', checkConnection);
+      document.getElementById('retry-btn').addEventListener('click', checkConnection);
+
+      // Safety net: some browsers fire 'online' late/unreliably, so poll too.
+      var pollId = setInterval(function () {
+        if (navigator.onLine) {
+          clearInterval(pollId);
+          checkConnection();
+        }
+      }, 2000);
+
+      // Edge case: user landed here directly while actually online.
+      if (navigator.onLine) {
+        checkConnection();
+      }
+    })();
+  </script>
+</body>
+</html>

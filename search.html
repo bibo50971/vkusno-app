@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <script>(function(){var m=new Date().getMonth();var s=(m===11||m<=1)?'winter':(m<=4)?'spring':(m<=7)?'summer':'autumn';document.documentElement.setAttribute('data-season',s);})();</script>
+  <meta charset="utf-8" />
+  <title>Іздеу — Вкусно</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css?v=39" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e85d2c" />
+  <script>(function(){var c={winter:'#376383',spring:'#3c7451',summer:'#1a6c6c',autumn:'#904f2a'};var s=document.documentElement.getAttribute('data-season');var m=document.querySelector('meta[name="theme-color"]');if(m&&c[s])m.setAttribute('content',c[s]);})();</script>
+  <link rel="apple-touch-icon" href="assets/icons/app-icon.svg" />
+</head>
+<body>
+  <div class="app">
+    <header class="topnav" id="topnav">
+      <a href="recipes.html" class="topnav-logo">🍲 Вкусно</a>
+      <nav class="topnav-links" id="topnav-links"></nav>
+      <a href="search.html" class="topnav-search" aria-label="Іздеу">🔍</a>
+      <a href="profile.html" class="topnav-avatar" aria-label="Профиль"></a>
+    </header>
+    <header class="header">
+      <div class="logo-badge"><img src="assets/icons/logo.svg" alt="" /></div>
+      <span class="brand">Вкусно</span>
+    </header>
+
+    <main class="content search-page">
+
+      <!-- 1. Тақырып -->
+      <section class="search-intro">
+        <span class="search-eyebrow">ӨЗІҢЕ ҰНАҒАНДЫ ТАП</span>
+        <h1 data-i18n="heading.search">Рецепт іздеу</h1>
+        <p>Күнделікті ас мәзіріңе жаңа идеялар тап!</p>
+      </section>
+
+      <!-- 2. Іздеу және фильтрлер -->
+      <section class="search-panel">
+
+        <div class="field search-field search-field-wrap">
+          <input
+            type="text"
+            id="search-input"
+            autocomplete="off"
+            placeholder="🔍 Паста, тауық, суп..."
+          />
+          <div class="search-suggestions" id="search-suggestions" hidden></div>
+        </div>
+
+        <div class="search-filters">
+
+          <div class="filter-group">
+            <p class="filter-label">Санат</p>
+            <div class="tabs-row" id="category-tabs"></div>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-label">Ингредиент</p>
+            <div class="tabs-row" id="ingredient-tabs"></div>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-label">Дайындау уақыты</p>
+            <div id="quick-filter-row"></div>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-label" data-i18n="filter.season">Маусым</p>
+            <div class="tabs-row" id="season-tabs"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Нәтижелер -->
+      <section class="search-results-section">
+        <div class="results-header-row">
+          <p class="subtitle" id="results-count"></p>
+          <select id="sort-select" class="sort-select">
+            <option value="newest" data-i18n="sort.newest">Ең жаңа</option>
+            <option value="rating" data-i18n="sort.rating">Ең жоғары бағаланған</option>
+            <option value="fastest" data-i18n="sort.fastest">Ең жылдам</option>
+          </select>
+        </div>
+        <div class="active-filters-row" id="active-filters-row"></div>
+        <div id="search-results"></div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <script src="js/auth.js?v=6"></script>
+  <script src="js/data.js?v=20"></script>
+  <script src="js/stars.js?v=2"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/push.js"></script>
+  <script src="js/i18n.js?v=22"></script>
+  <script src="js/nav.js?v=7"></script>
+  <script src="js/ui-states.js?v=2"></script>
+  <script src="js/search.js?v=12"></script>
+</body>
+</html>

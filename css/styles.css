@@ -780,6 +780,13 @@ select:focus {
   border-radius: 999px;
 }
 
+.video-locked-teaser {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--bg);
+}
+
 .premium-badge {
   background: linear-gradient(115deg, #f0c14b, #e9a93a);
   color: #4a3200;

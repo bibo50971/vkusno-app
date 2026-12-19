@@ -261,6 +261,7 @@
     'premium.seasonOverrideLabel': { kk: 'Тақырып (маусым)', ru: 'Тема (сезон)', en: 'Theme (season)' },
     'premium.seasonAuto': { kk: '🔄 Автоматты (ай бойынша)', ru: '🔄 Автоматически (по месяцу)', en: '🔄 Automatic (by month)' },
     'premium.activatedToast': { kk: 'Premium белсендірілді! Рахмет 🎉', ru: 'Premium активирован! Спасибо 🎉', en: 'Premium activated! Thank you 🎉' },
+    'premium.videoLocked': { kk: 'Видео жүктеу — Premium мүмкіндігі', ru: 'Загрузка видео — функция Premium', en: 'Video upload is a Premium feature' },
     'premium.disclaimer': { kk: '⚠️ Бұл сайтта бэкенд жоқ болғандықтан, төлем расталуы тек браузер жағында тексеріледі — нағыз өнімде бұл серверде Stripe webhook арқылы расталуы керек еді.', ru: '⚠️ Так как у сайта нет бэкенда, подтверждение оплаты проверяется только на стороне браузера — в реальном продукте это должно подтверждаться на сервере через Stripe webhook.', en: '⚠️ Since this site has no backend, payment confirmation is only checked client-side — in a real product this would need server-side verification via a Stripe webhook.' },
 
     // menu

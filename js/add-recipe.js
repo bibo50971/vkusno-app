@@ -14,6 +14,12 @@
   var chaptersField = document.getElementById('video-chapters-field');
   var videoPreview = document.getElementById('video-preview');
   var chapterRowsEl = document.getElementById('chapter-rows');
+  var videoFieldUnlocked = document.getElementById('video-field-unlocked');
+  var videoFieldLocked = document.getElementById('video-field-locked');
+
+  var isPremiumUser = VkusnoData.isPremium(user.email);
+  if (videoFieldUnlocked) videoFieldUnlocked.hidden = !isPremiumUser;
+  if (videoFieldLocked) videoFieldLocked.hidden = isPremiumUser;
 
   var chapterDefaults = [];
   var builtForStepCount = 0;
@@ -130,7 +136,7 @@
     event.preventDefault();
     errorEl.textContent = '';
 
-    var videoFile = videoInput.files[0] || null;
+    var videoFile = (isPremiumUser && videoInput.files[0]) || null;
     var videoChapters = (videoFile && chapterRowsEl.children.length > 0) ? collectChapters() : null;
 
     function submit() {

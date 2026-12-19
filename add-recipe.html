@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <title>Жаңа рецепт — Вкусно</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/styles.css?v=42" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#e85d2c" />
   <script>(function(){var c={winter:'#376383',spring:'#3c7451',summer:'#1a6c6c',autumn:'#904f2a'};var s=document.documentElement.getAttribute('data-season');var m=document.querySelector('meta[name="theme-color"]');if(m&&c[s])m.setAttribute('content',c[s]);})();</script>
@@ -63,7 +63,7 @@
           <textarea id="description" required placeholder="Ингредиенттер:&#10;• Ингредиент — мөлшері&#10;• Ингредиент — мөлшері&#10;&#10;Дайындау:&#10;1. Бірінші қадам&#10;2. Екінші қадам"></textarea>
           <span class="subtitle" style="font-size:12px;" data-i18n="hint.descriptionFormat">Рецепт беті әдемі көрінуі үшін дәл осы форматпен жазыңыз: "Ингредиенттер:" және "Дайындау:" деген сөздерден кейін тізім</span>
         </div>
-        <div class="field">
+        <div class="field" id="video-field-unlocked" hidden>
           <label data-i18n="field.cookingVideo">Дайындау видеосы (міндетті емес)</label>
           <div class="video-upload-row">
             <input type="file" id="video" accept="video/*" class="sr-only" />
@@ -71,6 +71,11 @@
             <span class="subtitle" id="video-filename"></span>
           </div>
           <span class="subtitle" style="font-size:12px;" data-i18n="hint.videoFormat">Видеоны жүктегеннен кейін оны қадамдарға қолмен бөлуге болады</span>
+        </div>
+        <div class="field video-locked-teaser" id="video-field-locked" hidden>
+          <label data-i18n="field.cookingVideo">Дайындау видеосы (міндетті емес)</label>
+          <p class="subtitle">🔒 <span data-i18n="premium.videoLocked">Видео жүктеу — Premium мүмкіндігі</span></p>
+          <a href="profile.html" class="btn btn-outline btn-sm" data-i18n="premium.cta">Stripe арқылы жаңарту</a>
         </div>
         <div class="field video-chapters-field" id="video-chapters-field" hidden>
           <label data-i18n="field.videoChapters">Видеоны қадамдарға бөлу</label>
@@ -91,7 +96,7 @@
   <script src="js/data.js?v=21"></script>
   <script src="js/pwa.js"></script>
   <script src="js/push.js"></script>
-  <script src="js/i18n.js?v=23"></script>
+  <script src="js/i18n.js?v=24"></script>
   <script src="js/nav.js?v=7"></script>
   <script src="js/ui-states.js?v=2"></script>
   <script src="js/add-recipe.js?v=7"></script>

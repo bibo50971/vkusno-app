@@ -179,33 +179,6 @@ body {
   position: relative;
 }
 
-.header::after,
-.topnav::after,
-.bottom-nav::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 20px;
-  background-image: url('../assets/icons/ornament-band.svg');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  opacity: 0.95;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.header::after,
-.topnav::after {
-  bottom: 0;
-  transform: translateY(100%);
-}
-
-.bottom-nav::before {
-  top: 0;
-  transform: translateY(-100%);
-}
-
 .logo-badge {
   background: var(--primary);
   width: 32px;

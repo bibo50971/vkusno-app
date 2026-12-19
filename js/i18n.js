@@ -250,6 +250,19 @@
     'faq.a4': { kk: 'Рецепт бетінен "🛒 Сатып алу тізіміне қосу" батырмасын басыңыз немесе Апта мәзірінен бүкіл апталық тізімді бір батырмамен қосыңыз.', ru: 'Нажмите «🛒 Добавить в список покупок» на странице рецепта, или добавьте весь недельный список одной кнопкой из Меню на неделю.', en: 'Tap "🛒 Add to shopping list" on a recipe page, or add the whole week’s list with one button from the Meal planner.' },
     'empty.supportTickets': { kk: 'Қолдау өтінімдері жоқ', ru: 'Обращений в поддержку нет', en: 'No support tickets' },
 
+    // premium
+    'premium.badge': { kk: '⭐ Premium', ru: '⭐ Premium', en: '⭐ Premium' },
+    'premium.title': { kk: 'Vkusno Premium', ru: 'Vkusno Premium', en: 'Vkusno Premium' },
+    'premium.desc': { kk: 'Маусымдық тақырыпты қолмен таңдау мүмкіндігін ашыңыз — автоматты түрде күтпей-ақ, қалаған маусымды өзіңіз қойыңыз.', ru: 'Откройте ручной выбор сезонной темы — не дожидаясь автосмены, выбирайте сезон сами.', en: 'Unlock manual season-theme switching — pick any season yourself instead of waiting for it to change automatically.' },
+    'premium.price': { kk: '$2.99 / ай (test mode — ақша ауыспайды)', ru: '$2.99 / мес (test mode — деньги не списываются)', en: '$2.99 / month (test mode — no real charge)' },
+    'premium.cta': { kk: 'Stripe арқылы жаңарту', ru: 'Оформить через Stripe', en: 'Upgrade via Stripe' },
+    'premium.notConfigured': { kk: 'Stripe төлем сілтемесі әлі қосылмаған (әзірлеуші үшін ескерту)', ru: 'Ссылка на оплату Stripe ещё не настроена (сообщение для разработчика)', en: 'Stripe payment link is not configured yet (developer notice)' },
+    'premium.active': { kk: 'Premium белсенді', ru: 'Premium активен', en: 'Premium active' },
+    'premium.seasonOverrideLabel': { kk: 'Тақырып (маусым)', ru: 'Тема (сезон)', en: 'Theme (season)' },
+    'premium.seasonAuto': { kk: '🔄 Автоматты (ай бойынша)', ru: '🔄 Автоматически (по месяцу)', en: '🔄 Automatic (by month)' },
+    'premium.activatedToast': { kk: 'Premium белсендірілді! Рахмет 🎉', ru: 'Premium активирован! Спасибо 🎉', en: 'Premium activated! Thank you 🎉' },
+    'premium.disclaimer': { kk: '⚠️ Бұл сайтта бэкенд жоқ болғандықтан, төлем расталуы тек браузер жағында тексеріледі — нағыз өнімде бұл серверде Stripe webhook арқылы расталуы керек еді.', ru: '⚠️ Так как у сайта нет бэкенда, подтверждение оплаты проверяется только на стороне браузера — в реальном продукте это должно подтверждаться на сервере через Stripe webhook.', en: '⚠️ Since this site has no backend, payment confirmation is only checked client-side — in a real product this would need server-side verification via a Stripe webhook.' },
+
     // menu
     'menu.language': { kk: 'Тіл', ru: 'Язык', en: 'Language' },
     'menu.security': { kk: 'Қауіпсіздік', ru: 'Безопасность', en: 'Security' },

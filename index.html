@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="kk">
 <head>
-  <script>(function(){var m=new Date().getMonth();var s=(m===11||m<=1)?'winter':(m<=4)?'spring':(m<=7)?'summer':'autumn';document.documentElement.setAttribute('data-season',s);})();</script>
+  <script>(function(){var o=localStorage.getItem('vkusno_season_override');var s;if(o&&o!=='auto'){s=o;}else{var m=new Date().getMonth();s=(m===11||m<=1)?'winter':(m<=4)?'spring':(m<=7)?'summer':'autumn';}document.documentElement.setAttribute('data-season',s);})();</script>
   <meta charset="utf-8" />
   <title>Вкусно</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />

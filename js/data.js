@@ -7,6 +7,7 @@
   var MEAL_PLAN_KEY = 'vkusno_meal_plan';
   var SUPPORT_KEY = 'vkusno_support_tickets';
   var SEED_DONE_KEY = 'vkusno_seeded_v1';
+  var PREMIUM_KEY = 'vkusno_premium';
   var WEEK_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
   function readList(key) {
@@ -167,6 +168,31 @@
     if (minutes <= 20) return 'easy';
     if (minutes <= 60) return 'medium';
     return 'hard';
+  }
+
+  function readPremiumMap() {
+    try {
+      var data = JSON.parse(localStorage.getItem(PREMIUM_KEY));
+      return data && typeof data === 'object' ? data : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function isPremium(email) {
+    if (!email) return false;
+    return !!readPremiumMap()[email.toLowerCase()];
+  }
+
+  function setPremium(email, value) {
+    if (!email) return;
+    var map = readPremiumMap();
+    if (value) {
+      map[email.toLowerCase()] = true;
+    } else {
+      delete map[email.toLowerCase()];
+    }
+    localStorage.setItem(PREMIUM_KEY, JSON.stringify(map));
   }
 
   // Recipe description markers in all 3 supported languages, so parsing
@@ -991,6 +1017,8 @@
     markMessageRead: markMessageRead,
     parseTimeMinutes: parseTimeMinutes,
     getDifficulty: getDifficulty,
+    isPremium: isPremium,
+    setPremium: setPremium,
     parseRecipeText: parseRecipeText,
     containsProfanity: containsProfanity,
     listPopularIngredients: listPopularIngredients,

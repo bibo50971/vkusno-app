@@ -780,6 +780,26 @@ select:focus {
   border-radius: 999px;
 }
 
+.premium-badge {
+  background: linear-gradient(115deg, #f0c14b, #e9a93a);
+  color: #4a3200;
+}
+
+.premium-card {
+  border-color: #f0c14b;
+  background: linear-gradient(180deg, #fffaf0, #fff);
+}
+
+.premium-card h3 {
+  margin: 0;
+}
+
+.premium-price {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
 .banned-banner {
   background: #fce9e7;
   border: 1px solid var(--danger-border);
